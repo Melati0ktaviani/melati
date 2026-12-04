@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melati Oktaviani | Personal Profile</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #edf1e8;
+    color: #394b40;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: #cbd8c2;
+    opacity: .35;
+    animation: floating 8s ease-in-out infinite;
+}
+
+.circle.one {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -80px;
+}
+
+.circle.two {
+    width: 250px;
+    height: 250px;
+    bottom: -80px;
+    left: -70px;
+    animation-delay: 2s;
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+/* DAUN BERGERAK */
+.leaf {
+    position: fixed;
+    top: -50px;
+    z-index: 5;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .7; }
+    85% { opacity: .7; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #ffffffaa;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: #526b56;
+}
+
+nav span {
+    font-size: 13px;
+    color: #788b78;
+}
+
+/* HERO */
+.hero {
+    max-width: 1000px;
+    margin: 55px auto;
+    padding: 50px 25px;
+    text-align: center;
+    background: #ffffffc9;
+    border: 1px solid white;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px #687d6515;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-img {
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #dce6d6;
+    box-shadow: 0 8px 25px #8ca58b55;
+    animation: photoFloat 4s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-top: 20px;
+    color: #48634e;
+}
+
+.hero h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #82947e;
+    margin: 8px 0;
+}
+
+.hero p {
+    max-width: 550px;
+    margin: 15px auto;
+    line-height: 1.8;
+    font-size: 14px;
+    color: #718073;
+}
+
+.tag {
+    display: inline-block;
+    background: #e3ebdf;
+    padding: 9px 18px;
+    border-radius: 30px;
+    color: #58715b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* CONTENT */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 20px 50px;
+}
+
+.section {
+    background: #ffffffdf;
+    padding: 27px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px #687d6510;
+    border-left: 4px solid #9caf96;
+    transition: .4s;
+    animation: appear 1s ease both;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #687d6520;
+}
+
+.section h2 {
+    color: #526d57;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.section p {
+    font-size: 14px;
+    line-height: 2;
+    color: #68796a;
+}
+
+.section ul {
+    padding-left: 22px;
+}
+
+.section li {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #68796a;
+}
+
+.section li::marker {
+    color: #91a98d;
+}
+
+/* SKILL */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    background: #e9efe5;
+    color: #536d56;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.skill:hover {
+    background: #cbdcc5;
+    transform: scale(1.05);
+}
+
+/* KONTAK */
+a {
+    color: #66836a;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #dce6d6;
+    color: #607763;
+    font-size: 12px;
+}
+
+/* TOMBOL */
+.top-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 12px 17px;
+    border: none;
+    border-radius: 30px;
+    background: #607d64;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    transition: .3s;
+}
+
+.top-button:hover {
+    background: #425b47;
+    transform: translateY(-4px);
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+    nav {
+        padding: 18px;
+    }
+
+    .hero {
+        margin: 25px 15px;
+        padding: 35px 20px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+}
+
+/* AKSESIBILITAS */
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+</div>
+
+<nav>
+    <div class="logo">Melati. ♡</div>
+    <span>MY PERSONAL PROFILE</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="tag">WELCOME TO MY PROFILE</div>
+
+    <br><br>
+
+    <img src="foto-profil.jpg"
+         alt="Foto Melati Oktaviani"
+         class="profile-img">
+
+    <h1>Melati Oktaviani</h1>
+
+    <h3>Student | Teknik Komputer dan Jaringan</h3>
+
+    <p>
+        Halo! Saya Melati Oktaviani, siswi SMK Bina Mandiri
+        Multimedia jurusan Teknik Komputer dan Jaringan.
+        Saya memiliki semangat untuk belajar, berkembang,
+        dan mengenal lebih jauh dunia teknologi.
+    </p>
+
+    <div class="tag">🌿 Always Learning & Growing</div>
+
+</div>
+
+<div class="container">
+
+    <div class="section">
+        <h2>01. Tentang Saya</h2>
+        <p>
+            Saya adalah siswi yang memiliki ketertarikan
+            dalam bidang komputer dan jaringan. Saya senang
+            mempelajari hal-hal baru terutama yang berkaitan
+            dengan teknologi, perangkat komputer, dan jaringan.
+            Saya ingin terus mengembangkan kemampuan
+            untuk meraih masa depan yang lebih baik.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>02. Data Pribadi</h2>
+        <p><b>Nama:</b> Melati Oktaviani</p>
+        <p><b>Tempat, Tanggal Lahir:</b> Bogor, 04 Oktober 2009</p>
+        <p><b>Alamat:</b> Kp. Pasir Angin</p>
+        <p><b>Jenis Kelamin:</b> Wanita</p>
+    </div>
+
+    <div class="section">
+        <h2>03. Pendidikan</h2>
+        <p><b>SMK Bina Mandiri Multimedia</b></p>
+        <p>Jurusan: Teknik Komputer dan Jaringan (TKJ)</p>
+        <p>2025 - Sekarang</p>
+    </div>
+
+    <div class="section">
+        <h2>04. Keterampilan</h2>
+
+        <div class="skills">
+            <div class="skill">Instalasi Windows</div>
+            <div class="skill">Perakitan Komputer</div>
+            <div class="skill">Konfigurasi Jaringan LAN</div>
+            <div class="skill">Crimping Kabel UTP</div>
+            <div class="skill">Mikrotik Dasar</div>
+            <div class="skill">Troubleshooting Komputer</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>05. Pengalaman</h2>
+        <p>
+            Belum memiliki pengalaman kerja atau PKL.
+            Namun, saya memiliki semangat untuk belajar,
+            mencoba hal baru, dan mengembangkan kemampuan
+            dalam bidang Teknik Komputer dan Jaringan.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>06. Kontak</h2>
+        <p>Email:
+            <a href="mailto:melatiokta0@gmail.com">
+                melatiokta0@gmail.com
+            </a>
+        </p>
+
+        <p>Telepon:
+            <a href="tel:087788916726">
+                087788916726
+            </a>
+        </p>
+
+        <p>Instagram:
+            <a href="https://instagram.com/imeloktavi"
+               target="_blank" rel="noopener">
+                @imeloktavi
+            </a>
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    <p>Thank You For Visiting My Profile ♡</p>
+    <p>Melati Oktaviani | 2026</p>
+    <p>Grow with patience, shine with confidence. 🌿</p>
+</footer>
+
+<button class="top-button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑ Back to Top
+</button>
+
+<script>
+// ANIMASI DAUN BERJATUHAN
+const leaves = ["🍃", "🌿", "🍂"];
+
+function createLeaf() {
+    const leaf = document.createElement("div");
+
+    leaf.className = "leaf";
+    leaf.innerText = leaves[
+        Math.floor(Math.random() * leaves.length)
+    ];
+
+    leaf.style.left = Math.random() * 100 + "vw";
+    leaf.style.fontSize = (14 + Math.random() * 16) + "px";
+    leaf.style.animationDuration = (7 + Math.random() * 7) + "s";
+
+    document.body.appendChild(leaf);
+
+    setTimeout(() => {
+        leaf.remove();
+    }, 15000);
+}
+
+setInterval(createLeaf, 1300);
+</script>
+
+</body>
+</html>
