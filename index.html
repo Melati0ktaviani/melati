@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CV Melati Oktaviani</title>
+<title>CV Melati Oktaviani 🌸</title>
 
 <style>
 * {
@@ -14,34 +14,110 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ffe1ed, #e9ddff);
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe1ed, #e9ddff, #fff0f5);
     color: #594454;
-    padding: 30px 15px;
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 
+/* BUNGA BERJATUHAN */
+.flower {
+    position: fixed;
+    top: -40px;
+    z-index: 10;
+    pointer-events: none;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* KELINCI LEWAT */
+.bunny {
+    position: fixed;
+    bottom: 10px;
+    left: -100px;
+    z-index: 20;
+    font-size: 65px;
+    animation: bunnyRun 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes bunnyRun {
+    0% {
+        left: -100px;
+        transform: translateY(0) scaleX(1);
+    }
+    45% {
+        transform: translateY(-25px) scaleX(1);
+    }
+    50% {
+        transform: translateY(0) scaleX(1);
+    }
+    95% {
+        transform: translateY(-20px) scaleX(1);
+    }
+    100% {
+        left: 110%;
+        transform: translateY(0) scaleX(1);
+    }
+}
+
+/* BUNGA BERGOYANG */
+.moving-flower {
+    display: inline-block;
+    font-size: 35px;
+    animation: sway 2s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    from { transform: rotate(-15deg); }
+    to { transform: rotate(15deg); }
+}
+
+/* KONTEN */
 .container {
+    position: relative;
+    z-index: 2;
     max-width: 850px;
-    margin: auto;
-    background: white;
-    border-radius: 20px;
+    margin: 35px auto;
+    background: #ffffffed;
+    border-radius: 25px;
     overflow: hidden;
-    box-shadow: 0 10px 30px #0002;
+    box-shadow: 0 10px 35px #c77fa544;
+    border: 2px solid white;
 }
 
 header {
     text-align: center;
-    padding: 35px 20px;
-    background: #f8cfe0;
+    padding: 40px 20px;
+    background: linear-gradient(120deg, #ffcce0, #e7d6ff);
 }
 
 header h1 {
     color: #a64f78;
+    font-size: 36px;
     margin-bottom: 10px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 3px white; }
+    to { text-shadow: 0 0 15px #ff80b4; }
 }
 
 header p {
     color: #79556b;
+    margin: 5px;
 }
 
 .profile {
@@ -50,11 +126,18 @@ header p {
 }
 
 .profile img {
-    width: 160px;
-    height: 160px;
+    width: 165px;
+    height: 165px;
     border-radius: 50%;
     object-fit: cover;
-    border: 5px solid #f5c5db;
+    border: 6px solid #ffc5df;
+    box-shadow: 0 5px 20px #e98caf88;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
 .content {
@@ -62,34 +145,89 @@ header p {
 }
 
 section {
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    padding: 20px;
+    border-radius: 18px;
+    background: #fff7fb;
+    border: 1px solid #f8d9e8;
+    transition: .3s;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #e9a6c344;
 }
 
 h2 {
     color: #b45e87;
-    border-bottom: 2px solid #f5c5db;
-    padding-bottom: 8px;
+    border-bottom: 2px dashed #f5c5db;
+    padding-bottom: 10px;
     margin-bottom: 12px;
 }
 
 p, li {
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 ul {
     padding-left: 22px;
 }
 
+li::marker {
+    color: #e98caf;
+}
+
 footer {
     text-align: center;
     background: #f8cfe0;
-    padding: 18px;
+    padding: 20px;
     color: #955575;
 }
 
+/* BINTANG KECIL */
+.sparkle {
+    position: fixed;
+    z-index: 1;
+    color: white;
+    font-size: 23px;
+    pointer-events: none;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .3;
+        transform: scale(.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
 @media(max-width: 600px) {
+    .container {
+        margin: 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
     .content {
-        padding: 10px 20px 25px;
+        padding: 10px 15px 25px;
+    }
+
+    .bunny {
+        font-size: 48px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 </style>
@@ -97,16 +235,30 @@ footer {
 
 <body>
 
+<!-- BINTANG -->
+<div class="sparkle" style="top:10%;left:8%">✧</div>
+<div class="sparkle" style="top:25%;right:9%">✦</div>
+<div class="sparkle" style="top:65%;left:5%">✧</div>
+<div class="sparkle" style="top:80%;right:8%">✦</div>
+
+<!-- KELINCI -->
+<div class="bunny">🐰</div>
+
 <div class="container">
 
 <header>
+    <div class="moving-flower">🌸 🌷 🌸</div>
     <h1>Melati Oktaviani</h1>
-    <p>CURRICULUM VITAE</p>
+    <p>♡ CURRICULUM VITAE ♡</p>
     <p>Siswi Teknik Komputer dan Jaringan</p>
+    <div class="moving-flower">🌷 🌸 🌷</div>
 </header>
 
 <div class="profile">
     <img src="foto-profil.jpg" alt="Foto Melati">
+    <p style="color:#bd6d96;font-weight:bold">
+        ✨ Welcome to My Profile ✨
+    </p>
 </div>
 
 <div class="content">
@@ -162,17 +314,46 @@ footer {
     <h2>📞 Kontak</h2>
     <p>Email: melatiokta0@gmail.com</p>
     <p>Telepon: 087788916726</p>
-    <p>Instagram: @imeloktavi</p>
+    <p>Instagram:
+        <a href="https://instagram.com/imeloktavi"
+           target="_blank">@imeloktavi</a>
+    </p>
 </section>
 
 </div>
 
 <footer>
+    <div class="moving-flower">🌸 🐰 🌸</div>
     <p>♡ Terima kasih telah mengunjungi CV saya ♡</p>
     <p>Made with love by Melati Oktaviani</p>
 </footer>
 
 </div>
+
+<script>
+// BUNGA JATUH OTOMATIS
+const flowers = ["🌸", "🌷", "🌺", "💮", "🌼"];
+
+function createFlower() {
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+    flower.innerHTML =
+        flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = (15 + Math.random() * 20) + "px";
+    flower.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 12000);
+}
+
+setInterval(createFlower, 450);
+</script>
 
 </body>
 </html>
